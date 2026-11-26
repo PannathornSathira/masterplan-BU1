@@ -4,7 +4,7 @@ export function TopNavbar({ activePage, onNavigatePage, onOpenSlides }) {
     { href: '#advisor-okr', label: '2. 🎯 OKR รายเดือน' },
     { href: '#advisor-parts', label: '3. 🧩 ส่วนงานพัฒนา' },
     { href: '#advisor-team', label: '4. 👥 ทีม & พี่ปิ๊ง' },
-    { href: '#advisor-budget', label: '5. 💰 งบ ดีล & Cut-Loss' },
+    { href: '#advisor-budget', label: '5. 💰 งบ ดีล & Stop-Loss' },
     { href: '#advisor-concerns', label: '6. ❓ ตอบข้อกังวล' }
   ];
 
