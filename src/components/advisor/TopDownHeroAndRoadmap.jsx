@@ -21,12 +21,12 @@ export function TopDownHeroAndRoadmap({ onOpenSlides, onNavigateCeo }) {
               <p className="hero-lead">
                 ไล่เรียงจาก <strong>แผนเทคโนโลยี 3 ปี (Exhibition → Commercialization)</strong> →{' '}
                 <strong>OKR รายเดือน</strong> → <strong>ส่วนงานพัฒนา</strong> →{' '}
-                <strong>ทีมปัจจุบัน &amp; พี่ปิ๊ง</strong> → <strong>งบ ดีล &amp; Cut-Loss</strong> →{' '}
-                <strong>ตอบข้อกังวลอาจารย์</strong> เพื่อให้คนที่ไม่ใช่วางแผนเองอ่านเข้าใจครบในรอบเดียว
+                <strong>ทีมปัจจุบัน &amp; พี่ปิ๊ง</strong> → <strong>งบ &amp; Stop-Loss</strong> →{' '}
+                <strong>สเปกต้นแบบชุดแรก</strong> → <strong>ตอบข้อกังวลอาจารย์</strong> เพื่อให้คนที่ไม่ใช่วางแผนเองอ่านเข้าใจครบในรอบเดียว
               </p>
               <div className="hero-cta-row">
                 <button type="button" className="btn-primary" onClick={onOpenSlides}>
-                  🎬 เปิดโหมดสไลด์พรีเซนต์ (8 หน้า Top-Down)
+                  🎬 เปิดโหมดสไลด์พรีเซนต์ (9 หน้า Top-Down)
                 </button>
                 <button type="button" className="btn-dark" onClick={() => onNavigateCeo()}>
                   🧭 เปิด CEO Dashboard (แผนฉบับเต็ม) →
@@ -95,7 +95,7 @@ export function TopDownHeroAndRoadmap({ onOpenSlides, onNavigateCeo }) {
                   PetGuard ICU (Priority 1) + Pressing Sense ใช้ซอฟต์แวร์กลางร่วมกัน · ลงขัน 50:50 มัดจำก่อนสั่งทำทุก Build
                 </text>
                 <text x="270" y="243" textAnchor="middle" fill="#4b5563" fontSize="9.8">
-                  คลิกเลข 1–6 ด้านล่างเพื่อกระโดดไปยังแต่ละหัวข้อได้ทันที
+                  คลิกเลข 1–7 ด้านล่างเพื่อกระโดดไปยังแต่ละหัวข้อได้ทันที
                 </text>
               </svg>
             </div>

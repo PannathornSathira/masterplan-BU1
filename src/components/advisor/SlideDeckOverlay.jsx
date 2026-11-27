@@ -206,7 +206,55 @@ export function SlideDeckOverlay({ isOpen, onClose, onNavigateCeo }) {
           </div>
         );
 
-      case 6:
+      case 6: {
+        const { hardwareTracks } = ADVISOR_BRIEF_DATA.initialPrototypeSpec;
+        return (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+            <div className="spec-split-grid" style={{ marginBottom: 0 }}>
+              <div className="spec-track-card icu" style={{ padding: '0.9rem', boxShadow: 'none', gap: '0.55rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <strong style={{ fontSize: '0.95rem', color: 'var(--dark-blue)' }}>{hardwareTracks.icu.title}</strong>
+                  <span className="badge badge-dark">8-Zone Mat + 24G mmWave</span>
+                </div>
+                <img
+                  src={hardwareTracks.icu.image}
+                  alt="PetGuard ICU Concept"
+                  style={{ width: '100%', height: '150px', objectFit: 'contain', background: '#ffffff', borderRadius: '8px', border: '1px solid var(--border)' }}
+                />
+                <div style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
+                  <strong>✅ เทสต์แรก:</strong> แผ่น 8 โซน + กล้อง AI/USB (<strong style={{ color: 'var(--primary-hover)' }}>♻️ Fall risk - กทปส</strong>) + 24 GHz mmWave (จับการขยับ/อยู่นิ่ง)
+                </div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  🔬 <em>เฟสวิจัยถัดไป:</em> 60/77 GHz (RR/HR ช่วงพักเทียบ ECG), 16×16 Matrix, Thermal
+                </div>
+              </div>
+
+              <div className="spec-track-card ps" style={{ padding: '0.9rem', boxShadow: 'none', gap: '0.55rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <strong style={{ fontSize: '0.95rem', color: 'var(--dark-blue)' }}>{hardwareTracks.ps.title}</strong>
+                  <span className="badge badge-teal">Gait Analysis + 8-Zone Mat</span>
+                </div>
+                <img
+                  src={hardwareTracks.ps.image}
+                  alt="Pressing Sense Concept"
+                  style={{ width: '100%', height: '150px', objectFit: 'contain', background: '#ffffff', borderRadius: '8px', border: '1px solid var(--border)' }}
+                />
+                <div style={{ fontSize: '0.77rem', color: 'var(--text-secondary)' }}>
+                  <strong>✅ เทสต์แรก:</strong> แผ่น 8 โซน + กล้อง AI ทำ Gait Analysis (<strong style={{ color: 'var(--primary-hover)' }}>♻️ Fall risk - กทปส</strong>) วัดแรงกดและการเคลื่อนไหว
+                </div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  🔬 <em>ทางเลือกทีหลัง:</em> แผ่น 16×16 (~20 mm) หาก 8 โซนพลาดรายละเอียด + สอบเทียบหน่วยแรงจริง
+                </div>
+              </div>
+            </div>
+            <div className="clinical-callout" style={{ padding: '0.65rem 1rem', fontSize: '0.79rem' }}>
+              <strong>💻 ซอฟต์แวร์กลางร่วมบน Test PC:</strong> รับข้อมูล ลงเวลา บันทึก Replay จับ Gap และ Export CSV ให้ทั้ง 2 สินค้าในไฟล์ Session เวอร์ชันเดียว
+            </div>
+          </div>
+        );
+      }
+
+      case 7:
         return (
           <div className="plain-story-grid">
             {ADVISOR_BRIEF_DATA.concernThemes.map((t) => (
@@ -225,7 +273,7 @@ export function SlideDeckOverlay({ isOpen, onClose, onNavigateCeo }) {
           </div>
         );
 
-      case 7:
+      case 8:
       default:
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>

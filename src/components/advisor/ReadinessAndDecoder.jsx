@@ -4,7 +4,7 @@ export function ReadinessAndDecoder({ onNavigateCeo, onOpenSlides }) {
   const { readinessReady, readinessPending } = ADVISOR_BRIEF_DATA;
 
   return (
-    <section className="band band-white" id="advisor-readiness">
+    <section className="band band-gray" id="advisor-readiness">
       <div className="band-inner">
         <div className="section-head-center">
           <span className="section-tag">🚦 ความโปร่งใสก่อนเริ่มโครงการ</span>

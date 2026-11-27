@@ -7,8 +7,9 @@ export const ADVISOR_BRIEF_DATA = {
     { num: '2', emoji: '🎯', label: 'OKR รายเดือน', href: '#advisor-okr' },
     { num: '3', emoji: '🧩', label: 'ส่วนงานพัฒนา', href: '#advisor-parts' },
     { num: '4', emoji: '👥', label: 'ทีม & พี่ปิ๊ง', href: '#advisor-team' },
-    { num: '5', emoji: '💰', label: 'งบ ดีล & Cut-Loss', href: '#advisor-budget' },
-    { num: '6', emoji: '❓', label: 'ตอบข้อกังวล', href: '#advisor-concerns' }
+    { num: '5', emoji: '💰', label: 'งบ & Stop-Loss', href: '#advisor-budget' },
+    { num: '6', emoji: '🛠️', label: 'สเปกต้นแบบแรก', href: '#advisor-prototype-spec' },
+    { num: '7', emoji: '❓', label: 'ตอบข้อกังวล', href: '#advisor-concerns' }
   ],
 
   quickKpis: [
@@ -440,7 +441,168 @@ export const ADVISOR_BRIEF_DATA = {
     writtenOff: 110000
   },
 
-  // 6. Answering Concerns (Grouped by Category — Accordion Dropdowns, no individual professor names)
+  // 6. Development Approach & Initial Prototype Specification (Shared 8-Zone FSR Mat, Split Hardware Concepts & Simplified Software)
+  initialPrototypeSpec: {
+    sharedMatBanner:
+      'ทั้ง PetGuard ICU และ Pressing Sense ต่อยอดแผ่นวัดแรงกด 8 โซน (Square FSRs) และกล้อง AI จากโครงการ "Fall risk - กทปส" มาใช้สเปกเดียวกันในเทสต์แรก เพื่อลดต้นทุนและเวลาพัฒนา แล้วค่อยเทียบกับแผ่น 16×16 (~20 mm) ในภายหลังหาก 8 โซนพลาดรายละเอียดสำคัญ',
+    hardwareTracks: {
+      icu: {
+        title: '🛏️ PetGuard ICU',
+        subtitle: 'ติดตามสัตว์ป่วยในกรง ICU แบบไม่ต้องสวมใส่ (Non-wearable)',
+        badge: 'Priority 1 · ICU Bed Monitoring',
+        image: './images/petguard-icu-concept.jpg',
+        sensors: [
+          {
+            pin: '①',
+            emoji: '🟩',
+            name: 'แผ่นวัดแรงกด 8 โซนใต้ผ้าปู (Shared-Spec FSR Mat)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            sourceTag: '♻️ Fall risk - กทปส',
+            measures: 'วัดการเคลื่อนไหว, การเปลี่ยนตำแหน่ง/แรงกดระหว่างรอบตรวจ และตรวจจับช่วงสายหลุด (Gap) — ใช้สเปก 8 โซนเดียวกับ Pressing Sense'
+          },
+          {
+            pin: '②',
+            emoji: '📷',
+            name: 'กล้อง AI / USB RGB เดิม (เมื่อ รพ. อนุมัติ)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            sourceTag: '♻️ Fall risk - กทปส',
+            measures: 'บันทึกภาพเทียบเวลา (Ground Truth) เพื่อเช็กท่าทางและแยกเหตุการณ์ "คนจับสัตว์" ออกจากสัตว์ขยับเอง (ถ้าไม่มีวิดีโอใช้ผู้สังเกตจดเวลาแทน)'
+          },
+          {
+            pin: '③',
+            emoji: '📡',
+            name: 'mmWave Radar 24 GHz (เช่น BU1 / HLK-LD2410C)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            measures: 'ตรวจการมีสัตว์ในกรง (ว่าง vs มีสัตว์), สถานะเคลื่อนไหว vs อยู่นิ่ง และระยะ เพื่อช่วยยืนยันข้อมูลร่วมกับแผ่นวัด (ไม่มี Raw I/Q จึงยังไม่ใช้วัด RR/HR)'
+          },
+          {
+            pin: '④',
+            emoji: '📦',
+            name: 'ตัวอ่านนอกกรง + Test PC (Shared Reader & Recorder)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            measures: 'เดินสายติดฉลากออกนอกกรงเข้าตัวอ่านและ Test PC เพื่อบันทึก/Replay และประเมิน USB-C สายเดียวในรุ่นถัดไป'
+          }
+        ],
+        laterOptions: [
+          {
+            emoji: '🔬',
+            name: 'mmWave 60 / 77 GHz (เช่น TI IWR6843 / IWR1843BOOST — เข้าถึง Phase/I-Q)',
+            measures: 'วัดการขยับทรวงอกเพื่อหาอัตราการหายใจ (RR) ช่วงสัตว์พักนิ่ง (มีหลักฐานวิจัยในสุนัข MAE ~2.4–2.6 ครั้ง/นาที) และศึกษาแนวโน้มชีพจร (HR) เทียบ ECG เป็นงานวิจัยแยก'
+          },
+          {
+            emoji: '📐',
+            name: 'แผ่น Pressure Matrix 16×16 (~20 mm)',
+            measures: 'นำมาเทียบกับ 8 โซนในรอบถัดไป หากต้องการความละเอียดตำแหน่งแรงกดสูงขึ้น'
+          },
+          {
+            emoji: '🌡️',
+            name: 'Infrared Thermal Sensor',
+            measures: 'ประเมินภายหลังเฉพาะกรณี PetThonglor ระบุงานที่ต้องการติดตามแนวโน้มอุณหภูมิผิว'
+          }
+        ]
+      },
+      ps: {
+        title: '🗺️ Pressing Sense',
+        subtitle: 'วิเคราะห์การเดิน การเคลื่อนไหว และแรงกดบนแผ่นเซนเซอร์ (Gait Analysis & Movement)',
+        badge: 'Gait Analysis + Pressure Mapping',
+        image: './images/pressing-sense-concept.jpg',
+        sensors: [
+          {
+            pin: '①',
+            emoji: '🟩',
+            name: 'แผ่นวัดแรงกด 8 โซน (Shared-Spec FSR Mat สเปกเดียวกับ ICU)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            sourceTag: '♻️ Fall risk - กทปส',
+            measures: 'วัดการกระจายแรงกด (Relative Load), จังหวะการลงน้ำหนักเท้าและการเคลื่อนไหวบนแผ่น (Movement & Weight-Bearing) พร้อมรองรับการเทียบแรงกดก่อน-หลังพลิกตัวผู้ป่วยใน'
+          },
+          {
+            pin: '②',
+            emoji: '🎥',
+            name: 'กล้อง AI ที่มีอยู่แล้ว (AI Camera — Gait Analysis)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            sourceTag: '♻️ Fall risk - กทปส',
+            measures: 'จับจุดข้อต่อและวิเคราะห์ท่าทางการเดิน (Gait Analysis) เทียบเวลาคู่กับแรงกดบนแผ่น พร้อมช่วยแยกการเคลื่อนไหวจริงออกจากการจับตัวของเจ้าหน้าที่'
+          },
+          {
+            pin: '③',
+            emoji: '📦',
+            name: 'ตัวอ่านสัญญาณร่วม (2× ADS1115 + Raspberry Pi / Shared Reader)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            measures: 'อ่านค่าทั้ง 8 โซนแบบเรียลไทม์ ตรวจจับช่องสัญญาณหลุด/เสีย (Missing Channel) และส่งสตรีมเข้า Test PC'
+          },
+          {
+            pin: '④',
+            emoji: '💻',
+            name: 'Test PC & ซอฟต์แวร์กลางร่วม (Local Browser App)',
+            phase: 'first',
+            phaseLabel: '✅ ใช้ในเทสต์แรก',
+            measures: 'บันทึกข้อมูลแรงกดและวิดีโอ Gait ให้ตรงเวลากัน เล่นย้อนหลัง (Replay) และ Export CSV ให้สัตวแพทย์และทีม AI ตรวจสอบ'
+          }
+        ],
+        laterOptions: [
+          {
+            emoji: '📐',
+            name: 'แผ่น Pressure Matrix 16×16 (~20 mm Spacing)',
+            measures: 'เปรียบเทียบกับแผ่น 8 โซนเฉพาะเมื่อ 8 โซนพลาดรายละเอียดการลงน้ำหนักหรือจุดเปลี่ยนแรงกดที่ผู้ดูแล/นักกายภาพต้องเห็น'
+          },
+          {
+            emoji: '⚖️',
+            name: 'การสอบเทียบเป็นหน่วยแรงจริง (Physical Units Calibration)',
+            measures: 'แสดงเป็น Relative Load ในรุ่นแรกก่อน แล้วจึงพัฒนาหน่วยทางกายภาพหลังทดสอบความซ้ำได้และ Drift ผ่านผ้าปู/พื้นจริง'
+          }
+        ]
+      }
+    },
+    softwareOverview: {
+      sharedCore: [
+        'รันเป็น Local Browser App บน Test PC โดยใช้ไฟล์ Session เวอร์ชันเดียวกันทั้ง 2 สินค้า',
+        'บันทึกค่าดิบ, เวลา (Timestamp), เวอร์ชันเครื่อง/Firmware, ผังช่องสัญญาณ และ Export CSV ได้',
+        'ระบุสถานะ Live / Replay ชัดเจน และทำเครื่องหมายช่วงสายหลุดหรือช่องสัญญาณหาย (Recording Gap / Missing Channel) ไม่ปั้นข้อมูลหลอก',
+        'แยกเก็บวิดีโอกล้องตาม Session & Timestamp พร้อมบันทึกสิทธิ์การเข้าถึง ระยะเวลาเก็บ และสิทธิ์เทรน AI ก่อนใช้งาน'
+      ],
+      icuFocus: 'แสดงไทม์ไลน์การเคลื่อนไหว 1 เตียง, ช่วงสัญญาณขาด (Gap), โน้ตส่งเวร และเทียบกับวิดีโออ้างอิง (แยก Vital-sign alerts ไว้หลังมีหลักฐานเพียงพอ)',
+      psFocus: 'เล่นย้อนหลังแรงกด 8 โซนคู่กับวิดีโอ Gait Analysis / Movement และเปรียบเทียบแผนที่ก่อน-หลังพลิกตัวในทิศทางและสเกลสีเดียวกัน'
+    },
+    buildSequence: [
+      {
+        step: 'ขั้น 1',
+        emoji: '🔌',
+        title: 'ประกอบ & พิสูจน์การอ่าน',
+        work: 'พี่ปิ๊งส่ง Interface + ไฟล์ตัวอย่างของแผ่น 8 โซน & 24 GHz → Software A เล่นย้อนหลังและอ่านสด',
+        evidence: 'ICU แสดงโหลดเปลี่ยน + Gap + เชื่อมต่อใหม่ได้ · PS แสดงโซนตรงตำแหน่งและแจ้งช่องหายได้'
+      },
+      {
+        step: 'ขั้น 2',
+        emoji: '🏥',
+        title: 'ลงหน้างาน & ทบทวนการใช้งาน',
+        work: 'Insight Plan 4 วันกับหมอเอม (ICU) และทบทวนเคสการเดิน/แรงกดกับหมอแอร์รี่ (PS)',
+        evidence: 'ทีมเวรอธิบายการเคลื่อนไหวและ Gap ได้ · ทีมคลินิกตีความแรงกดและการเคลื่อนไหวได้ตรงโจทย์'
+      },
+      {
+        step: 'ขั้น 3',
+        emoji: '🐾',
+        title: 'ทดสอบสภาพจำลอง & สัตว์จริง',
+        work: 'เทสต์ผ่านผ้าปู/โหลดค้าง + รอบสุนัขเล็ก/แมว (AI B ทำคู่มือติดฉลากเทียบวิดีโอ/ผู้สังเกต)',
+        evidence: 'ICU รายงาน Missed/False/Usable · PS รายงานความซ้ำได้และผล Gait/แรงกด → ตั้งเกณฑ์บน Fresh Sessions'
+      },
+      {
+        step: 'ขั้น 4',
+        emoji: '🚦',
+        title: 'ทบทวน Build ถัดไป (NPD)',
+        work: 'ผูกทุกจุดที่แก้กับเคสจริง สเปก ผลเทสต์ เจ้าของงาน และราคา (ประเมินความคุ้มค่า 16×16 และ 60/77 GHz)',
+        evidence: 'บันทึกมติ NPD → ICU เดินหน้า Shadow Pilot 1 เตียง · PS เดินหน้า Feasibility & Costed Pilot Decision'
+      }
+    ]
+  },
+
+  // 7. Answering Concerns (Grouped by Category — Accordion Dropdowns, no individual professor names)
   concernThemes: [
     {
       id: 'strategy',
@@ -619,53 +781,59 @@ export const ADVISOR_BRIEF_DATA = {
     }
   ],
 
-  // 8-Slide Deck synchronized with Top-Down narrative (no individual professor name labels)
+  // 9-Slide Deck synchronized with Top-Down narrative (including Initial Prototype Spec before Q&A)
   slides: [
     {
       id: 's1',
-      tag: 'สไลด์ 1 / 8 · 1. Technology Roadmap (ภาพใหญ่ 3 ปี)',
+      tag: 'สไลด์ 1 / 9 · 1. Technology Roadmap (ภาพใหญ่ 3 ปี)',
       title: 'แผนเทคโนโลยี 3 ปี: จาก TRL 7 & นิทรรศการ สู่ Commercialization',
       subtitle: 'เริ่มจากภาพใหญ่: ปีที่ 1 พิสูจน์ 1 เตียง (1x) → ปีที่ 2 Commercial Prototype (10x) → ปีที่ 3 Mass Scaling (100x)'
     },
     {
       id: 's2',
-      tag: 'สไลด์ 2 / 8 · 2. OKR รายเดือน (12 เดือน)',
+      tag: 'สไลด์ 2 / 9 · 2. OKR รายเดือน (12 เดือน)',
       title: 'OKR รายเดือนตลอด 1 ปี (M0 → M12)',
       subtitle: 'เป้าหมายและตัวชี้วัดชัดเจนทีละช่วงเดือน ตั้งแต่ปิดด่านก่อนจ่ายจนถึง Shadow Pilot 1 เตียงและนิทรรศการ'
     },
     {
       id: 's3',
-      tag: 'สไลด์ 3 / 8 · 3. ส่วนงานพัฒนาที่ต้องการ',
+      tag: 'สไลด์ 3 / 9 · 3. ส่วนงานพัฒนาที่ต้องการ',
       title: '5 ส่วนงานพัฒนาหลักที่ต้องทำให้ครบระบบ',
       subtitle: 'Hardware/Firmware · Software กลางร่วม · Data/AI · Field Tester/QA · Clinical Workflow'
     },
     {
       id: 's4',
-      tag: 'สไลด์ 4 / 8 · 4. ทีมงานปัจจุบัน & บทบาทตาม OKR',
+      tag: 'สไลด์ 4 / 9 · 4. ทีมงานปัจจุบัน & บทบาทตาม OKR',
       title: 'ทีมที่มีอยู่ตอนนี้, ตำแหน่งของพี่ปิ๊ง และกิจกรรมแต่ละบทบาทตามไทม์ไลน์',
       subtitle: 'เห็นชัดว่าใครรับผิดชอบงานอะไรในแต่ละช่วงเดือน M0 → M12 และยังเปิดรับตำแหน่งใด'
     },
     {
       id: 's5',
-      tag: 'สไลด์ 5 / 8 · 5. งบประมาณ 500k & โครงสร้างดีล',
+      tag: 'สไลด์ 5 / 9 · 5. งบประมาณ 500k & โครงสร้างดีล',
       title: 'กองกลาง 500,000 ฿ (6 ก้อน) + โครงสร้างดีล PetThonglor & พี่ปิ๊ง',
       subtitle: 'ตกลงแล้วถือเงิน ~500k ในมือ แจ้งใช้จ่ายโปร่งใสไม่ต้องรออนุมัติทุกรอบ + ดีลพี่ปิ๊งล้อมกรอบความเสี่ยง'
     },
     {
       id: 's6',
-      tag: 'สไลด์ 6 / 8 · 5. Project Stop-Loss รายรอบ (Happy vs. Unhappy Path)',
+      tag: 'สไลด์ 6 / 9 · 5. Project Stop-Loss รายรอบ (Happy vs. Unhappy Path)',
       title: 'กลไก Project Stop-Loss ทีละเฟส: ตัวอย่าง PetGuard ICU ผ่านแผน vs. หยุดคุมความเสียหาย',
       subtitle: 'ล็อกเพดานขาดทุนสะสมก่อนเริ่มรอบ → ตรวจ 4 รอบทดสอบ (Continue · Repeat · Stop) → เบรกทันก่อนเงินหมด'
     },
     {
       id: 's7',
-      tag: 'สไลด์ 7 / 8 · 6. ตอบข้อกังวลจากการประชุม',
+      tag: 'สไลด์ 7 / 9 · 6. สเปกต้นแบบชุดแรก (Initial Prototype Spec)',
+      title: 'ฟีเจอร์และสเปกตั้งต้นที่จะสร้างก่อน (แยก PetGuard ICU vs. Pressing Sense)',
+      subtitle: 'ฮาร์ดแวร์ตั้งต้น + หน้าจอรุ่นแรก 2 ตัวบนซอฟต์แวร์กลางร่วมกัน (ก่อนลงเก็บความต้องการเพิ่มเติมหน้างาน)'
+    },
+    {
+      id: 's8',
+      tag: 'สไลด์ 8 / 9 · 7. ตอบข้อกังวลจากการประชุม',
       title: 'สรุปคำตอบข้อกังวลทั้ง 3 หมวด (กลยุทธ์ · งบประมาณ · คลินิก)',
       subtitle: 'คุมขอบเขต 1x · กติกาปิดโครงการจ่ายเท่าที่มีเงินเหลือ · Trend แบบ Garmin + Safety Pause'
     },
     {
-      id: 's8',
-      tag: 'สไลด์ 8 / 8 · ความโปร่งใส & เจาะลึก',
+      id: 's9',
+      tag: 'สไลด์ 9 / 9 · ความโปร่งใส & เจาะลึก',
       title: 'พร้อมแล้ว vs 4 ด่านที่ต้องปิดก่อนจ่ายบาทแรก + เปิด CEO Dashboard',
       subtitle: 'แสดงจุดที่ยังเปิดอยู่อย่างตรงไปตรงมา และเข้าดูรายละเอียดฉบับเต็มได้ทันทีใน CEO Dashboard'
     }

@@ -21,10 +21,10 @@ export function ProfessorConcerns({ onNavigateCeo }) {
   const collapseAll = () => setOpenIds(new Set());
 
   return (
-    <section className="band band-gray" id="advisor-concerns">
+    <section className="band band-white" id="advisor-concerns">
       <div className="band-inner">
         <div className="section-head-center">
-          <span className="section-tag">6. ❓ ตอบข้อกังวลจากการประชุม</span>
+          <span className="section-tag">7. ❓ ตอบข้อกังวลจากการประชุม</span>
           <h2 className="section-title">เลือกเปิดดูคำตอบตามหมวดข้อกังวล</h2>
           <p className="section-subtitle">
             จัดกลุ่มเป็นเมนูพับ-เปิดตาม 3 หมวดหลัก เพื่อให้อ่านเฉพาะประเด็นที่ต้องการตรวจสอบได้ทันที พร้อมปุ่มเปิดดูรายละเอียดใน CEO Dashboard

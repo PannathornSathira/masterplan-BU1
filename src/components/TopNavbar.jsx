@@ -4,8 +4,9 @@ export function TopNavbar({ activePage, onNavigatePage, onOpenSlides }) {
     { href: '#advisor-okr', label: '2. 🎯 OKR รายเดือน' },
     { href: '#advisor-parts', label: '3. 🧩 ส่วนงานพัฒนา' },
     { href: '#advisor-team', label: '4. 👥 ทีม & พี่ปิ๊ง' },
-    { href: '#advisor-budget', label: '5. 💰 งบ ดีล & Stop-Loss' },
-    { href: '#advisor-concerns', label: '6. ❓ ตอบข้อกังวล' }
+    { href: '#advisor-budget', label: '5. 💰 งบ & Stop-Loss' },
+    { href: '#advisor-prototype-spec', label: '6. 🛠️ สเปกต้นแบบแรก' },
+    { href: '#advisor-concerns', label: '7. ❓ ตอบข้อกังวล' }
   ];
 
   const ceoAnchors = [
@@ -66,7 +67,7 @@ export function TopNavbar({ activePage, onNavigatePage, onOpenSlides }) {
               className="btn-slide-trigger"
               onClick={onOpenSlides}
             >
-              🎬 โหมดสไลด์พรีเซนต์ (8 หน้า)
+              🎬 โหมดสไลด์พรีเซนต์ (9 หน้า)
             </button>
           ) : (
             <div className="internal-badge">
