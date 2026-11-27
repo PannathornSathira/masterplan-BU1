@@ -10,8 +10,12 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
   const [roleFilter, setRoleFilter] = useState('all');
   const [activeBudgetId, setActiveBudgetId] = useState('icu');
   const [pathView, setPathView] = useState('both');
+  const [unhappyScenarioId, setUnhappyScenarioId] = useState('fail-r2');
 
   const { currentTeam, projectStopLoss, settlementExample } = ADVISOR_BRIEF_DATA;
+  const activeUnhappyScenario =
+    projectStopLoss.unhappyScenarios.find((sc) => sc.id === unhappyScenarioId) ||
+    projectStopLoss.unhappyScenarios[0];
   const { ppingSpotlight, haveNow, needToFill, roleTimelineMatrix } = currentTeam;
 
   const visibleRoles =
@@ -205,7 +209,7 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
                 🍩 กราฟสัดส่วนงบกองกลาง 500,000 ฿ (คลิกดูแต่ละก้อน)
               </h3>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
-                งานตามแผน 450,000 ฿ (90%) + งบสำรองกลาง 50,000 ฿ (10%)
+                งานตามแผน 500,000 บาท
               </p>
 
               {/* Stacked Horizontal Bar */}
@@ -452,7 +456,7 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
 
             <div className="arch-svg-wrap" style={{ marginBottom: '0.9rem' }}>
               <svg
-                viewBox="0 0 940 165"
+                viewBox="0 0 940 185"
                 style={{ width: '100%', minWidth: '740px', height: 'auto', display: 'block' }}
                 role="img"
                 aria-label="แผนภาพ 4 รอบทดสอบหลักของ PetGuard ICU"
@@ -472,7 +476,7 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
                         x={x}
                         y="10"
                         width="210"
-                        height="145"
+                        height="165"
                         rx="14"
                         fill={isFinal ? '#0f172a' : idx === 0 ? '#f0fdfa' : '#ffffff'}
                         stroke={isFinal ? '#0f172a' : '#0d9488'}
@@ -490,33 +494,47 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
                       {/* Gate Question Pill */}
                       <rect
                         x={x + 12}
-                        y="72"
+                        y="70"
                         width="186"
                         height="36"
                         rx="8"
                         fill={isFinal ? 'rgba(45,212,191,0.16)' : '#f8fafc'}
                         stroke={isFinal ? '#2dd4bf' : '#e2e8f0'}
                       />
-                      <text x={x + 105} y="88" textAnchor="middle" fill={isFinal ? '#2dd4bf' : '#0f766e'} fontSize="9.2" fontWeight="700">
+                      <text x={x + 105} y="86" textAnchor="middle" fill={isFinal ? '#2dd4bf' : '#0f766e'} fontSize="9.2" fontWeight="700">
                         คำถามด่าน Gate {idx + 1}:
                       </text>
-                      <text x={x + 105} y="102" textAnchor="middle" fill={isFinal ? '#ffffff' : '#0f172a'} fontSize="9.2" fontWeight="600">
+                      <text x={x + 105} y="100" textAnchor="middle" fill={isFinal ? '#ffffff' : '#0f172a'} fontSize="9.2" fontWeight="600">
                         {rd.gate}
                       </text>
 
-                      <text x={x + 105} y="130" textAnchor="middle" fill={isFinal ? '#cbd5e1' : '#4b5563'} fontSize="9.2">
+                      <text x={x + 105} y="124" textAnchor="middle" fill={isFinal ? '#cbd5e1' : '#4b5563'} fontSize="9.1">
                         {rd.detail.slice(0, 34)}
                       </text>
-                      <text x={x + 105} y="144" textAnchor="middle" fill={isFinal ? '#cbd5e1' : '#4b5563'} fontSize="9.2">
+                      <text x={x + 105} y="138" textAnchor="middle" fill={isFinal ? '#cbd5e1' : '#4b5563'} fontSize="9.1">
                         {rd.detail.slice(34)}
+                      </text>
+
+                      {/* Stepping Stop-Loss Cap Pill */}
+                      <rect
+                        x={x + 28}
+                        y="147"
+                        width="154"
+                        height="20"
+                        rx="10"
+                        fill={isFinal ? 'rgba(220,38,38,0.22)' : '#fef2f2'}
+                        stroke={isFinal ? '#fca5a5' : '#fecaca'}
+                      />
+                      <text x={x + 105} y="160.5" textAnchor="middle" fill={isFinal ? '#fecaca' : '#b91c1c'} fontSize="9.2" fontWeight="700">
+                        🛡️ {rd.capLabel}
                       </text>
 
                       {idx < 3 && (
                         <line
                           x1={x + 210}
-                          y1="82"
+                          y1="92"
                           x2={x + 230}
-                          y2="82"
+                          y2="92"
                           stroke="#0d9488"
                           strokeWidth="2.5"
                           markerEnd="url(#rd-arr)"
@@ -573,6 +591,18 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
               </div>
             </div>
 
+            <div className="clinical-callout" style={{ padding: '0.8rem 1rem', fontSize: '0.82rem', marginBottom: '1rem' }}>
+              <div style={{ fontWeight: 700, color: 'var(--dark-blue)', marginBottom: '0.25rem' }}>
+                🪜 {projectStopLoss.steppingRule.title}
+              </div>
+              <div style={{ color: 'var(--primary-hover)', fontWeight: 700, marginBottom: '0.2rem' }}>
+                📐 {projectStopLoss.steppingRule.formula}
+              </div>
+              <div style={{ color: 'var(--text-secondary)', fontSize: '0.79rem' }}>
+                {projectStopLoss.steppingRule.note}
+              </div>
+            </div>
+
             <div
               className="path-compare-grid"
               style={pathView !== 'both' ? { gridTemplateColumns: '1fr' } : undefined}
@@ -618,19 +648,41 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
                 </div>
               )}
 
-              {/* Unhappy Path */}
+              {/* Unhappy Path (Interactive Scenario Selector: Fail at Round 2 / Round 3 / Round 4) */}
               {(pathView === 'both' || pathView === 'unhappy') && (
                 <div className="path-card unhappy">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem' }}>
-                    <h4 style={{ fontSize: '1rem', color: 'var(--dark-blue)' }}>🛑 Unhappy Path: ติดปัญหา → Stop-Loss เบรกทัน</h4>
-                    <span className="badge badge-danger">หยุดที่ ~130k–150k</span>
+                    <h4 style={{ fontSize: '1rem', color: 'var(--dark-blue)' }}>
+                      🛑 Unhappy Path: {activeUnhappyScenario.headline}
+                    </h4>
+                    <span className="badge badge-danger">{activeUnhappyScenario.capBadge}</span>
+                  </div>
+
+                  <div className="btn-group" style={{ gap: '0.35rem' }} role="tablist" aria-label="เลือกกรณีไม่ผ่านในแต่ละรอบ">
+                    {projectStopLoss.unhappyScenarios.map((sc) => (
+                      <button
+                        key={sc.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={unhappyScenarioId === sc.id}
+                        className={`btn-tab ${unhappyScenarioId === sc.id ? 'active' : ''}`}
+                        style={{ padding: '0.3rem 0.65rem', fontSize: '0.74rem' }}
+                        onClick={() => setUnhappyScenarioId(sc.id)}
+                      >
+                        {sc.tabLabel}
+                      </button>
+                    ))}
                   </div>
 
                   <div className="path-step-list">
-                    {projectStopLoss.unhappyPath.map((s, idx) => (
+                    {activeUnhappyScenario.steps.map((s) => (
                       <div
                         className={`path-step-item ${
-                          idx === 2 ? 'repeat-highlight' : idx === 3 ? 'stop-highlight' : ''
+                          s.highlight === 'repeat'
+                            ? 'repeat-highlight'
+                            : s.highlight === 'stop'
+                              ? 'stop-highlight'
+                              : ''
                         }`}
                         key={s.step}
                       >
@@ -638,15 +690,18 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                             <strong style={{ fontSize: '0.86rem', color: 'var(--dark-blue)' }}>{s.step}</strong>
-                            <span
-                              className={`badge ${
-                                idx === 0 ? 'badge-ok' : idx === 3 ? 'badge-danger' : 'badge-warn'
-                              }`}
-                            >
+                            <span className={`badge badge-${s.badgeType}`}>
                               {s.status}
                             </span>
                           </div>
-                          <div style={{ fontSize: '0.76rem', fontWeight: 700, color: idx === 3 ? 'var(--status-danger)' : 'var(--dark-blue)', margin: '0.15rem 0' }}>
+                          <div
+                            style={{
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              color: s.badgeType === 'danger' ? 'var(--status-danger)' : 'var(--dark-blue)',
+                              margin: '0.15rem 0'
+                            }}
+                          >
                             💰 {s.spend}
                           </div>
                           <div style={{ fontSize: '0.79rem', color: 'var(--text-secondary)' }}>{s.note}</div>
@@ -656,11 +711,15 @@ export function CurrentTeamAndBudget({ onNavigateCeo }) {
                   </div>
 
                   <div style={{ fontSize: '0.77rem', color: 'var(--status-danger)', fontWeight: 700 }}>
-                    🛡️ ผลของการมี Stop-Loss (หยุดก่อนเงินหมด 500,000 ฿):
+                    🛡️ ผลของการมีเพดานขั้นบันได (หยุดก่อนเงินหมด 500,000 ฿):
                   </div>
                   <div className="savings-bar">
-                    <div className="savings-spent" style={{ width: '30%' }}>หยุดขาดทุน ≤ 150k</div>
-                    <div className="savings-kept" style={{ width: '70%' }}>✅ รักษางบที่เหลือได้ ~350,000 ฿+ (70%)</div>
+                    <div className="savings-spent" style={{ width: `${activeUnhappyScenario.spentPct}%` }}>
+                      {activeUnhappyScenario.spentBarLabel}
+                    </div>
+                    <div className="savings-kept" style={{ width: `${activeUnhappyScenario.savedPct}%` }}>
+                      {activeUnhappyScenario.savedBarLabel}
+                    </div>
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     ⚖️ <strong>กติกาปิดบัญชีทางเลือก 3x (พี่ปิ๊ง):</strong> {settlementExample.subtitle} (เช่น เพดานสะสม 210k แต่เงินกองกลางเหลือ 100k → จ่ายสูงสุด 100k ตัดทิ้ง 110k)

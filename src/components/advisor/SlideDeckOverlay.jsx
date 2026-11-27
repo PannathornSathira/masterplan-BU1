@@ -176,8 +176,8 @@ export function SlideDeckOverlay({ isOpen, onClose, onNavigateCeo }) {
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             <div className="clinical-callout" style={{ padding: '0.75rem 1rem', fontSize: '0.83rem' }}>
-              <strong>🚦 กติกา Project Stop-Loss ทุกรอบทดสอบ:</strong> ล็อก <em>โจทย์ + ราคา + เพดานขาดทุนสะสม</em> ก่อนเริ่ม → จบรอบแล้วเลือก{' '}
-              <strong>✅ Continue</strong> (ผ่านเกณฑ์) · <strong>🔄 Repeat</strong> (แก้เฉพาะจุดใต้เพดาน) · <strong>⛔ Stop</strong> (หยุดก่อนสั่งซื้อใหม่)
+              <strong>🪜 กติกาเพดานขั้นบันได (Stepping Stop-Loss):</strong> ล็อก <em>โจทย์ + ราคา + เพดานสะสมของรอบนั้น</em> ก่อนเริ่ม (รอบ 1 ≤ 120k → รอบ 2 ≤ 210k → รอบ 3 ≤ 280k → รอบ 4 ≤ 360k) · จบรอบเลือก{' '}
+              <strong>✅ Continue</strong> · <strong>🔄 Repeat</strong> (ใต้เพดานรอบนั้น) · <strong>⛔ Stop</strong> (หยุดก่อนสั่งซื้อใหม่)
             </div>
             <div className="path-compare-grid">
               <div className="path-card happy" style={{ padding: '0.95rem', gap: '0.5rem' }}>
@@ -193,14 +193,17 @@ export function SlideDeckOverlay({ isOpen, onClose, onNavigateCeo }) {
               </div>
               <div className="path-card unhappy" style={{ padding: '0.95rem', gap: '0.5rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong style={{ fontSize: '0.92rem', color: 'var(--dark-blue)' }}>🛑 Unhappy Path (Stop-Loss เบรกทัน)</strong>
-                  <span className="badge badge-danger">หยุด ≤ 150k</span>
+                  <strong style={{ fontSize: '0.92rem', color: 'var(--dark-blue)' }}>🛑 Unhappy Path (ตัวอย่างหยุดรอบ 2)</strong>
+                  <span className="badge badge-danger">หยุด ≤ 210k</span>
                 </div>
                 <ul style={{ paddingLeft: '1.1rem', fontSize: '0.79rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                   {ADVISOR_BRIEF_DATA.projectStopLoss.unhappyPath.map((s) => (
                     <li key={s.step}><strong>{s.emoji} {s.step}:</strong> {s.status} ({s.spend})</li>
                   ))}
                 </ul>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  💡 หากไม่ผ่านรอบ 3 หยุด ≤ 280k (เซฟ ~220k) · ไม่ผ่านรอบ 4 หยุด ≤ 360k (เซฟ ~140k + ไม่จมทุนปี 2)
+                </div>
               </div>
             </div>
           </div>
